@@ -1,3 +1,4 @@
+
 const form = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const status = document.getElementById("status");
@@ -28,12 +29,10 @@ async function searchImages(query) {
         "&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=400&format=json&origin=*";
 
     try {
+        // Fetch images
+        const response = await fetch(url);
 
-
-        // Always ask the network, never the cache
-        const response = await fetch(url, { cache: "no-store" });
-        
-
+        // Check for network/API errors
         if (!response.ok) {
             throw new Error("Network error");
         }
@@ -73,6 +72,7 @@ async function searchImages(query) {
             card.appendChild(title);
             imageContainer.appendChild(card);
         });
+
     } catch (error) {
         // Error state
         status.textContent = "Something went wrong. Please try again.";
